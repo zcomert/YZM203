@@ -1,0 +1,100 @@
+
+@startuml
+
+class Person {
+  -id: int
+  -name: String
+  -surname: String
+  -phone: String
+  +getDetails(): String
+}
+
+class Patient {
+  -patientNumber: int
+  -dateOfBirth: Date
+  +bookAppointment(): void
+  +viewMedicalHistory(): void
+}
+
+class Doctor {
+  -specialization: String
+  -salary: double
+  +diagnosePatient(): void
+  +prescribeMedicine(): void
+}
+
+class Nurse {
+  -department: String
+  -shift: String
+  +assistDoctor(): void
+  +checkPatient(): void
+}
+
+class Appointment {
+  -appointmentId: int
+  -date: Date
+  -time: String
+  -status: String
+  +schedule(): void
+  +cancel(): void
+}
+
+class MedicalRecord {
+  -recordId: int
+  -diagnosis: String
+  -treatment: String
+  -recordDate: Date
+  +addRecord(): void
+  +viewRecord(): void
+}
+
+class Prescription {
+  -prescriptionId: int
+  -medicineName: String
+  -dosage: String
+  -duration: int
+  +createPrescription(): void
+}
+
+class Department {
+  -departmentId: int
+  -departmentName: String
+  +addDoctor(): void
+  +removeDoctor(): void
+}
+
+class Room {
+  -roomNumber: int
+  -roomType: String
+  -isAvailable: boolean
+  +assignPatient(): void
+  +releaseRoom(): void
+}
+
+class Payment {
+  -paymentId: int
+  -amount: double
+  -paymentDate: Date
+  -paymentStatus: String
+  +processPayment(): void
+}
+
+Person <|-down- Patient
+Person <|-down- Doctor
+Person <|-down- Nurse
+
+Patient "1" -left- "0..*" Appointment
+Doctor "1" -- "0..*" Appointment
+
+Patient "1" -- "0..*" MedicalRecord
+Doctor "1" -- "0..*" MedicalRecord
+
+MedicalRecord "1" -- "0..*" Prescription
+
+Department "1" -left- "0..*" Doctor
+Department "1" -right- "0..*" Nurse
+
+Patient "0..*" -- "0..1" Room
+Patient "1" -- "0..*" Payment
+
+@enduml
