@@ -1,0 +1,88 @@
+
+@startuml
+
+abstract class Person {
+  - id: int
+  - name: String
+  - email: String
+  + getDetails(): String
+}
+
+class Passenger {
+  - passportNumber: String
+  + bookTicket(): void
+  + cancelTicket(): void
+}
+
+class Employee {
+  - employeeId: int
+  - salary: double
+  + work(): void
+}
+
+class Pilot {
+  - licenseNumber: String
+  + flyAircraft(): void
+}
+
+class FlightAttendant {
+  - language: String
+  + assistPassenger(): void
+}
+
+class Flight {
+  - flightNumber: String
+  - origin: String
+  - destination: String
+  - departureTime: DateTime
+  - arrivalTime: DateTime
+  + checkAvailability(): boolean
+  + updateFlight(): void
+}
+
+class Aircraft {
+  - aircraftId: int
+  - model: String
+  - capacity: int
+  + getAvailableSeats(): int
+}
+
+class Ticket {
+  - ticketNumber: String
+  - seatNumber: String
+  - price: double
+  - status: String
+  + generateTicket(): void
+  + cancelTicket(): void
+}
+
+class Reservation {
+  - reservationId: int
+  - bookingDate: Date
+  - status: String
+  + confirmReservation(): void
+  + cancelReservation(): void
+}
+
+class Payment {
+  - paymentId: int
+  - amount: double
+  - paymentMethod: String
+  + processPayment(): boolean
+  + refundPayment(): void
+}
+
+Person <|-right- Passenger
+Person <|-left- Employee
+Employee <|-- Pilot
+Employee <|-- FlightAttendant
+
+Passenger "1" -- "0..*" Reservation
+Reservation "1" -- "1..*" Ticket
+Reservation "1" -- "1" Payment
+Ticket "*" -left- "1" Flight
+Flight "*" -- "1" Aircraft
+Pilot "*" -- "*" Flight
+FlightAttendant "*" -- "*" Flight
+
+@enduml
